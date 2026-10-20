@@ -1,6 +1,6 @@
 title: Besuch des Mazda MX-5 Club
 date: 2026-10-17
-summary: 
+summary: Japanische Sportwagen zu Besuch
 location: Swiss Toyota Museum
 images: Besuch MX-5 Club/MX-5-1.jpg, Besuch MX-5 Club/MX-5-2.jpg, Besuch MX-5 Club/MX-5-3.jpg
 ---
