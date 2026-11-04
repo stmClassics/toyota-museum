@@ -1,0 +1,9 @@
+title: 15. Toyota Old- + Youngtimertreffen
+start: 2027-08-29
+end: 2027-08-29
+location: Garage S. Flückiger AG Huttwilstrasse 58 4944 Auswil BE
+organizer: Garage S. Flückiger
+type: Treffen
+link: https://www.sfag.ch/
+---
+
