@@ -1,9 +1,9 @@
 title: Opening Days 2027 - Tag der offenen Tür
-start: 2026-05-22
-end: 2026-05-23
+start: 2027-05-22
+end: 2027-05-23
 location: Toyota Museum Waltensburg
 summary: Eröffnung des Toyota-Museums 2027.
 link:https://www.google.com/maps/d/edit?mid=1e3t0s794ixY7WziuixVqlBioXwiem2E&usp=sharing
 images: Bar.jpg, Draussen.jpg, Lagerfeuer.jpg, Menükarte.jpg, Tag-der-offenen-Tuer.jpg
 ---
-Im Frühling öffnen unsere Türen und heissen alle Autobegeisterten herzlich willkommen. Komm vorbei, entdeck’ unsere Sammlung live und geniesse etwas feines vom Grill, dazu gibt es Getränke und Süsses - zu moderaten Preisen. Bei schönem Wetter stellen wir die Festbänke und Liegestühle draussen auf, direkt unter den Bäumen beim rauschenden Vorderrhein und lassen am Abend das Lagerfeuer prasseln. Der Eintritt ist frei, Spenden sind willkommen.
+Im Frühling öffnen unsere Türen und heissen alle Autobegeisterten herzlich willkommen. Komm vorbei, entdeck’ unsere Sammlung live und geniesse etwas feines vom Grill, dazu gibt es Getränke und Süsses - zu moderaten Preisen. Bei schönem Wetter stellen wir die Festbänke und Liegestühle draussen auf, direkt unter den Bäumen beim rauschenden Vorderrhein. Und am Abend lassen wir das Lagerfeuer prasseln. Der Eintritt ist frei, Spenden sind willkommen.
