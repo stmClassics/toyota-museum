@@ -1,5 +1,5 @@
 title: 60 Jahre Toyota Corolla
-date: 2026-12-07
+date: 2026-12-06
 summary: Der Toyota Corolla ist 60 Jahre alt. Ein Jubiläum, das wir zum Anlass nehmen, die Museumssaison 2027 ganz dem Corolla zu widmen. 
 location: Swiss Toyota Museum
 link:https://toyota-media.ch/de/modelle/article/2581149
