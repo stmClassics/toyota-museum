@@ -1,0 +1,9 @@
+title: Japanese & Korean Cars-Treffen
+start: 2027-07-17
+end: 2027-07-17
+location: Enter Technikwelt, Gewerbestrasse 4, 4552 Derendingen
+organizer: Enter Technikwelt
+type: Treffen
+link: https://enter.ch/
+---
+

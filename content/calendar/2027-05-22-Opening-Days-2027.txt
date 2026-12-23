@@ -1,0 +1,9 @@
+title: Opening Days 2027
+start: 2027-05-22
+end: 2027-05-23
+location: Swiss Toyota Museum, Via Cantunala 1, 7158 Waltensburg
+organizer: stm Classics Gmbh
+type: Treffen
+link: https://toyotamuseum.ch/program.html?open=tag-der-offenen-ture-1-2027
+---
+

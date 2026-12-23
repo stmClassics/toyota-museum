@@ -1,0 +1,9 @@
+title: Japanese Car-Meet
+start: 2027-10-31
+end: 2027-10-31
+location: Ace Cafe, Sonnmatthof 2, 6023 Rothenburg
+organizer: Ace Cafe Luzern
+type: Treffen
+link: https://www.acecafeluzern.ch
+---
+

@@ -1,0 +1,9 @@
+title: Tage der offenen Tür
+start: 2027-09-11
+end: 2027-09-12
+location: Swiss Toyota Museum, Via Cantunala 1, 7158 Waltensburg
+organizer: stm Classics Gmbh
+type: Treffen
+link: https://toyotamuseum.ch/program.html
+---
+

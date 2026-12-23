@@ -1,0 +1,9 @@
+title: Japanese Car Meeting
+start: 2027-09-05
+end: 2027-09-05
+location: Motorworld Manufaktur/The Valley, Kemptpark 3/5, CH-8310 Kemptthal
+organizer: Openair Tours
+type: Treffen
+link: https://www.openairtours.ch/japanese-car-meeting/
+---
+
