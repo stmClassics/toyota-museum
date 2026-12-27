@@ -1,4 +1,9 @@
-document.addEventListener("DOMContentLoaded", initCalendar);
+window.MuseumCalendarReady = (async () => {
+  if (document.readyState === 'loading') {
+    await new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true }));
+  }
+  await initCalendar();
+})();
 
 async function initCalendar() {
   const container = document.getElementById("calendar-list");

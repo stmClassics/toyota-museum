@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Toyota Museum – Waltensburg</title>
-  <meta name="description" content="Toyota Museum – Klassiker, Geschichten und Community in Waltensburg." />
+  <meta name="description" content="Das Swiss Toyota Museum in einem ehemaligen Kraftwerk in Waltensburg: klassische Toyota, Führungen, Veranstaltungen und Geschichten." />
 
   <link rel="icon" href="/assets/icons/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="/assets/css/calendar.css" />
   <link rel="stylesheet" href="/assets/css/content-cards.css" />
   <link rel="stylesheet" href="/assets/css/visit.css" />
+  <link rel="stylesheet" href="/assets/css/overlay.css" />
+  <link rel="stylesheet" href="/assets/css/carousel.css" />
 </head>
 <body>
   <div id="site-header" data-header="index"></div>
@@ -49,11 +51,10 @@
     <!-- Einleitung -->
     <section id="opener" class="section">
       <div class="container">
-        <h2>Herzlich willkommen</h2>
+        <h2>Ein Museum von Toyota-Fans</h2>
         <div class="content-wide">
           <p class="muted">
-            Wir sind eine kleine Gruppe von Automobil-Enthusiasten, insbesondere Liebhaber von Toyota-Fahrzeugen. Was als Hobby begann, entwickelte sich zu einer Leidenschaft und Passion. Aus der Sammelleidenschaft unserer Mitglieder entstand ein kleines privates Museum, mit Raritäten und Perlen aus dem Toyota-Programm.
-            Im Jahr 2008 haben wir ein historisches Kraftwerk-Gebäude erworben, welches heute unser Museum beherbergt.
+            Wir sind eine Gruppe von Toyota-Fans, die klassische Fahrzeuge sammeln, erhalten und fahren. 2008 haben wir ein ehemaliges Wasserkraftwerk in Waltensburg erworben. Heute beherbergt es unsere Sammlung – vom einst alltäglichen Toyota bis zum seltenen Modell. Wir möchten diese Fahrzeuge nicht nur bewahren, sondern ihre Geschichte auch mit anderen teilen.
           </p>
         </div>
       </div>
@@ -63,15 +64,15 @@
     <!-- Aktuelles -->
     <section id="program" class="section">
       <div class="container">
-        <h2>Angebot und Programm</h2>
+        <h2>Programm und Angebote</h2>
         <div class="content-wide">
           <p class="muted">
-            Rund um die Ausstellung gibt es Angebote, die das Museum zu einem lebendigen Treffpunkt machen. Gruppenführungen, Firmenanlässe mit Verpflegung oder gemeinsame Ausfahrten gehören ebenso dazu wie die jährlichen Tage der offenen Türe. Die historischen Räume bieten einen stimmungsvollen Rahmen für jede Art Veranstaltungen.
+            Ob eine Führung durch die Sammlung, ein gemeinsames Essen im alten Kraftwerk oder eine Ausfahrt: Unser Museum ist auch ein Treffpunkt für Gleichgesinnte. Hier findest du unsere Angebote, Anlässe und die nächsten Tage der offenen Türe.
           </p>
         </div>
         <div class="grid" id="program-list">
           <!-- Step 2: JS rendert hier Karten -->
-          <article class="card"><h3>Programm</h3><p>Bald folgen Einträge.</p></article>
+          <article class="card"><h3>Programm</h3><p>Die Angebote werden geladen.</p></article>
         </div>
       </div>
     </section>
@@ -79,10 +80,10 @@
     <!-- Fahrzeuge -->
     <section id="cars" class="section">
       <div class="container">
-        <h2>Die Fahrzeuge</h2>
+        <h2>Unsere Fahrzeuge</h2>
         <div class="content-wide">
           <p class="muted">
-            Unsere Ausstellung zeigt ausgewählte Toyota Modelle aus privatem Besitz – coole Zeitzeugen der Marken- und Designgeschichte. Vom kultigen Kleinwagen über Coupés und Limousinen bis hin zu Campingbussen und seltenen Modellen: Die Vielfalt ist gross. Das älteste Exponat ist ein Toyopet Crown von 1958.
+            Vom Toyopet Crown von 1958 bis zu jüngeren Klassikern: In unserer Sammlung stehen Toyota aus privatem Besitz. Kleinwagen, sportliche Coupés, Limousinen, Campingbusse und seltene Modelle – jedes Fahrzeug erzählt ein Stück Toyota-Geschichte.
           </p>
         </div>
         <div class="grid" id="cars-teaser">
@@ -94,10 +95,10 @@
     <!-- Szene Kalender-->
     <section id="calendar" class="section">
       <div class="container">
-        <h2>Treffen & Termine</h2>
+        <h2>Treffen in der Szene</h2>
         <div class="content-wide">
           <p class="muted">
-            Bei Treffen und Veranstaltungen kommen Fahrzeuge, Menschen und Geschichten zusammen. Ob Klassiker, Daily-Driver oder Trailer-Queen – im Mittelpunkt stehen gemeinsame Leidenschaft, Begegnungen und Benzingespräche unter Gleichgesinnten. An diesen Veranstaltungen werden wir anzutreffen sein.
+            Auch ausserhalb des Museums sind wir unterwegs. Ob Oldtimertreffen, Ausstellungen oder Ausfahrten: Hier findest du Veranstaltungen, an denen wir anzutreffen sind.
           </p>        
         </div>
         <div id="calendar-list"></div>
@@ -107,15 +108,15 @@
     <!-- Geschichten -->
     <section id="insights" class="section">
       <div class="container">
-        <h2>Geschichten</h2>
+        <h2>Geschichten aus dem Museum</h2>
         <div class="content-wide">
           <p class="muted">
-            Neuigkeiten, Informationen und kleine Momente aus dem Museum. Ob neue Fahrzeuge, geschichtliche Rückblicke oder Impressionen von Veranstaltungen – hier gibt es kurze Einblicke über besondere Fahrzeuge, Menschen oder Ereignisse.
+            Was gibt es Neues bei uns? Wir erzählen von besonderen Fahrzeugen, Begegnungen und Ausfahrten – und von der Geschichte unserer Sammlung und des alten Kraftwerks.
           </p>
         </div>  
         <div class="grid" id="insights-list">
           <!-- Step 2: JS rendert hier Karten -->
-          <article class="card"><h3>Platzhalter</h3><p>Bald folgen hier Einblicke ins und ums Museum.</p></article>
+          <article class="card"><h3>Geschichten</h3><p>Die Beiträge werden geladen.</p></article>
         </div>
       </div>
     </section>
@@ -145,11 +146,11 @@
 
         <div class="visit-info">
           <h2>&nbsp;</h2>
-          <p class="label">Öffnungszeiten</p>
+          <p class="label">Museumsbesuch</p>
           <p>
-            Für Gruppen öffnen wir<br>
-            auf Anfrage immer gerne<br>
-            Details siehe <a href="/program.html?open=ride-dine-classic">Programm</a> 
+            Für Gruppen öffnen wir das Museum<br>
+            gerne auf Anfrage.<br>
+            Mehr dazu im <a href="/program.html?open=ride-dine-classic">Programm</a>
           </p>
           <p class="label">Weiteres</p>
           <p><a href="https://www.google.com/maps/d/edit?mid=1e3t0s794ixY7WziuixVqlBioXwiem2E&usp=sharing" target="_blank" rel="noopener">Lageplan</a> | <a href="/impressum.html">Impressum</a> | <a href="/datenschutzerklaerung.html">Datenschutzerklärung</a></p>
@@ -166,9 +167,9 @@
   <script src="/assets/js/date-utils.js"></script>
   <script src="/assets/js/utils.js"></script>
   <script src="/assets/js/calendar.js"></script>    
-  <script src="/assets/js/home-program2.js"></script>
-  <script src="/assets/js/home-insights2.js"></script>
-  <script src="/assets/js/home-cars.js"></script>  
+  <script src="/assets/js/overlay.js"></script>
+  <script src="/assets/js/carousel.js"></script>
   <script src="/assets/js/home.js"></script>      
+  <script src="/assets/js/home-navigation.js"></script>
 </body>
 </html>

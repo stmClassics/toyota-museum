@@ -1,4 +1,4 @@
-(async function () {
+window.MuseumLayoutReady = (async function () {
   const headerEl = document.getElementById("site-header");
   const isIndex = headerEl?.dataset.header === "index";
 
@@ -42,8 +42,11 @@ document.addEventListener("click", (event) => {
   if (!btn || !nav) return;
 
   // Klick auf den Button -> Menü togglen
-  if (event.target === btn) {
-    nav.classList.toggle("open");
+  if (event.target.closest('.nav-toggle') === btn) {
+    btn.setAttribute('aria-expanded', String(nav.classList.toggle('open')));
+  } else if (event.target.closest('.nav a')) {
+    nav.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
   }
 });
 

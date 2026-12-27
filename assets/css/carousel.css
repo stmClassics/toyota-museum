@@ -1,0 +1,36 @@
+.card-carousel { min-width: 0; }
+.card-carousel__track {
+  --per-page: 3;
+  --card-gap: 20px;
+  position: relative;
+  display: flex;
+  gap: var(--card-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: auto;
+  scrollbar-width: none;
+  padding: 8px 0 16px;
+}
+.card-carousel__track::-webkit-scrollbar { display: none; }
+.card-carousel__track > .card {
+  flex: 0 0 calc((100% - (var(--per-page) - 1) * var(--card-gap)) / var(--per-page));
+  min-width: 0;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+}
+.card-carousel__image { margin: 12px 12px 0; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: #e9e9e9; }
+.card-carousel__image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.card-carousel__track .card__body { flex: 1; }
+.card-carousel__track .card p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.card-carousel__track .card:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.card-carousel__nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card-carousel__nav[hidden] { display: none; }
+.card-carousel__arrow { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; background: #fff; border: 1px solid #ccc; color: #111; font-size: 30px; line-height: 1; cursor: pointer; }
+.card-carousel__arrow:disabled { opacity: .3; cursor: default; }
+.card-carousel__dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.card-carousel__dot { width: 25px; height: 28px; border: none; background: transparent; padding: 0; cursor: pointer; }
+.card-carousel__dot::before { content: ''; display: block; width: 9px; height: 9px; border: 1px solid #777; border-radius: 50%; margin: auto; }
+.card-carousel__dot.is-active::before { background: var(--accent); border-color: var(--accent); }
+@media (max-width: 900px) { .card-carousel__track { --per-page: 2; } }
+@media (max-width: 640px) { .card-carousel__track { --per-page: 1; } }
