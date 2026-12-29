@@ -8,11 +8,13 @@
 
 .visit-content {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 3rem;
 }
 
 /* Logo links */
+.visit-logo { align-self: center; }
+
 .visit-logo img {
   max-width: 300px;
   height: auto;
@@ -51,10 +53,20 @@
 @media (max-width: 800px) {
   .visit-content {
     flex-direction: column;
+    align-items: center;
     text-align: center;
   }
 
   .visit-logo img {
     max-width: 160px;
   }
+}
+
+/* Official WhatsApp icon, kept unchanged and served locally. */
+.visit-whatsapp-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 0.4rem;
 }

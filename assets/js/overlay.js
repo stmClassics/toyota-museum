@@ -100,6 +100,16 @@ function attachSwipe(frameEl, { onPrev, onNext }) {
   }, { passive: true });
 }
 
+  function recordContentView(slug) {
+    const [section, content] = slug.includes(':') ? slug.split(':', 2) :
+      [location.pathname.split('/').pop().replace(/\.html$/i, ''), slug];
+    if (!['program', 'cars', 'insights'].includes(section) || !content) return;
+    fetch('/content-counter.php', {
+      method: 'POST', body: new URLSearchParams({ section, slug: content }),
+      credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true
+    }).catch(() => {});
+  }
+
   function open({ title, metaHtml = "", bodyHtml = "", images = [], slug = "", onClose = null }) {
     ensureOverlay();
 
@@ -117,21 +127,21 @@ function attachSwipe(frameEl, { onPrev, onNext }) {
         ${metaHtml}
       </div>
 
-      ${bodyHtml ? `<div class="overlay__text">${bodyHtml}</div>` : ""}
-
       ${hasImages ? `
       <div class="overlay__gallery">
         <div class="overlay__frame">
           <img class="overlay__img" alt="">
         </div>
 
-        <div class="overlay__controls" aria-label="Bildnavigation">
+        <div class="overlay__controls" aria-label="Bildnavigation" ${state.images.length < 2 ? "hidden" : ""}>
           <button class="overlay__nav overlay__nav--prev" type="button" aria-label="Vorheriges Bild">‹</button>
           <div class="overlay__dots" aria-label="Bildauswahl"></div>
           <button class="overlay__nav overlay__nav--next" type="button" aria-label="Nächstes Bild">›</button>
         </div>
       </div>
       ` : ""}
+
+      ${bodyHtml ? `<div class="overlay__text">${bodyHtml}</div>` : ""}
     `;
 
     if (hasImages) {
@@ -150,6 +160,7 @@ function attachSwipe(frameEl, { onPrev, onNext }) {
 
     overlayEl.classList.add("is-open");
     document.documentElement.classList.add("no-scroll");
+    content.scrollTop = 0;
 
     const lightbox = document.querySelector(".overlay__lightbox");
     const lbImg = lightbox.querySelector("img");
@@ -171,6 +182,7 @@ function attachSwipe(frameEl, { onPrev, onNext }) {
       url.searchParams.set("open", slug);
       url.hash = "";
       history.replaceState(null, "", url.toString());
+      recordContentView(slug);
     }
   }
 
@@ -200,19 +212,7 @@ function attachSwipe(frameEl, { onPrev, onNext }) {
 
   function renderImage() {
     const img = overlayEl.querySelector(".overlay__img");
-    const frame = overlayEl.querySelector(".overlay__frame");
     const src = state.images[state.index];
-
-    // Reset Klasse, bevor neues Bild lädt
-    frame.classList.remove("is-portrait");
-
-    img.onload = () => {
-        const ratio = img.naturalWidth / img.naturalHeight; // >1 = landscape
-        if (ratio < 0.95) { // Portrait (Schwellwert kannst du anpassen)
-        frame.classList.add("is-portrait");
-        }
-    };
-
     img.src = src;
     img.alt = `Bild ${state.index + 1} von ${state.images.length}`;
   }
@@ -221,7 +221,7 @@ function attachSwipe(frameEl, { onPrev, onNext }) {
     const dots = overlayEl.querySelector(".overlay__dots");
     dots.innerHTML = state.images.map((_, i) => `
       <button type="button" class="overlay__dot ${i === state.index ? "is-active" : ""}"
-        aria-label="Bild ${i + 1}" data-i="${i}"></button>
+        aria-label="Bild ${i + 1}" ${i === state.index ? 'aria-current="true"' : ""} data-i="${i}"></button>
     `).join("");
 
     dots.querySelectorAll(".overlay__dot").forEach(btn => {

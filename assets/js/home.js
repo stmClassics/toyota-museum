@@ -1,6 +1,8 @@
 // One shared renderer for program, cars and insights on the home page.
 (() => {
   const esc = Utils.escapeHtml;
+  const whatsapp = document.getElementById('museum-whatsapp');
+  if (whatsapp?.querySelector('a')?.getAttribute('href')?.trim()) whatsapp.hidden = false;
   const imagesOf = item => String(item.images || '').split(',').map(s => s.trim()).filter(Boolean);
   const shuffle = items => {
     for (let i = items.length - 1; i > 0; i--) {
@@ -9,11 +11,16 @@
     }
     return items;
   };
+  // One-off events first; offers spanning more than 30 calendar days last.
+  const isLongRunning = item => Math.round((item._end - item._start) / 86400000) + 1 > 30;
+  const sortProgramForHome = (a, b) =>
+    Number(isLongRunning(a)) - Number(isLongRunning(b)) || sortByStartDate(a, b);
   const sections = [
-    { key: 'program', id: 'program-list', label: 'Programm', more: 'Zur Programmübersicht', select: items => items.map(normalizeDateRange).filter(i => isOngoingOrUpcoming(i)).sort(sortByStartDate), limit: 6, meta: i => formatDateRange(i.start, i.end) },
+    { key: 'program', id: 'program-list', label: 'Programm', more: 'Zur Programmübersicht', select: items => items.map(normalizeDateRange).filter(i => isOngoingOrUpcoming(i)).sort(sortProgramForHome), limit: 6, meta: i => formatDateRange(i.start, i.end) },
     { key: 'cars', id: 'cars-teaser', label: 'Fahrzeuge', more: 'Alle Fahrzeuge', select: items => shuffle(items), limit: 6, meta: i => i.year || '' },
     { key: 'insights', id: 'insights-list', label: 'Geschichten', more: 'Alle Geschichten', select: items => items.filter(i => isPublishedByDate(i, todayISOZurich())).sort((a,b) => (b.date || '').localeCompare(a.date || '')), limit: 6, meta: i => CMS.formatDate(i.date) }
   ];
+  const contentByKey = new Map();
   const initialOpen = new URLSearchParams(location.search).get('open');
 
   function openItem(item, section, trigger) {
@@ -58,6 +65,7 @@
     try {
       let items = await CMS.loadCollection(`/content/${section.key}`);
       items = section.select(items.map(i => ({ ...i, slug: Utils.slugify(i.slug || i.title || i.name) })).filter(i => i.slug));
+      for (const item of items) contentByKey.set(`${section.key}:${item.slug}`, { item, section });
       if (!items.length) {
         container.innerHTML = '<article class="card"><div class="card__body"><p>Zurzeit sind keine Einträge vorhanden.</p></div></article>';
         return;
@@ -73,4 +81,15 @@
     }
   }
   window.MuseumHomeReady = Promise.allSettled(sections.map(init));
+
+  // Text links can open the same overlays as the carousel cards.
+  document.addEventListener('click', async event => {
+    const link = event.target.closest('a[data-open-content]');
+    if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    await window.MuseumHomeReady;
+    const entry = contentByKey.get(link.dataset.openContent);
+    if (entry) openItem(entry.item, entry.section, link);
+    else location.assign(link.href);
+  });
 })();

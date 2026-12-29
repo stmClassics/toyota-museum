@@ -7,10 +7,8 @@
   --overlay-bg: rgba(0,0,0,0.55);
   --overlay-radius: 16px;
   --overlay-pad: 1.2rem;
-  --overlay-maxw: 980px;
-
-  /* Content width = Bild/Text-Spalte */
-  --overlay-contentw: 980px;
+  --overlay-contentw: clamp(500px, 78vh, 740px);
+  --overlay-contentw: clamp(500px, 78dvh, 740px);
 }
 
 /* prevent background scroll */
@@ -39,6 +37,7 @@
   transform: translateX(-50%);
   width: min(calc(var(--overlay-contentw) + (2 * var(--overlay-pad))), 92vw);
   max-height: 94vh;
+  max-height: 94dvh;
 
   /* IMPORTANT: panel itself should NOT scroll, so close button stays put */
   overflow: visible;
@@ -74,7 +73,10 @@
 
   /* IMPORTANT: content scrolls, not panel */
   max-height: calc(94vh - (2 * var(--overlay-pad)));
+  max-height: calc(94dvh - (2 * var(--overlay-pad)));
   overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable both-edges;
 
   padding-top: 0.2rem;
 }
@@ -84,10 +86,12 @@
    =========================== */
 
 .overlay__header{
-  margin-bottom: 0.6rem;
+  margin: 0 0 1rem;
+  padding-inline: 2.4rem;
 }
 
 .overlay__header h2{
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
   margin: 0 0 0.35rem 0;
   text-align: center;
   position: relative;
@@ -109,15 +113,30 @@
 }
 
 .overlay__text{
-  line-height: 1.55;
-  text-align: justify;
-  text-justify: inter-word;
-  hyphens: auto;
+  margin-top: 1rem;
+  line-height: 1.6;
+  text-align: left;
 }
 
 .overlay__text p{
+  margin: 0 0 1rem;
+}
+
+.overlay__text .lead{
+  font-weight: 700;
+  color: var(--text);
+}
+
+.overlay__actions{
   margin-top: 0.7rem;
-  margin-bottom: 1.4rem;
+}
+
+.overlay__actions .btn{
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  font-weight: 700;
 }
 
 /* ===========================
@@ -126,10 +145,9 @@
    =========================== */
 
 .overlay__gallery{
-  margin-top: 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.3rem;
 }
 
 /* Frame defines constant ratio/height */
@@ -138,8 +156,10 @@
   min-width: 0;
   border-radius: 12px;
   overflow: hidden;
-  background: rgba(0,0,0,0.04);
-  aspect-ratio: 4 / 3;
+  background: #f0f0f0;
+  aspect-ratio: 16 / 9;
+  max-height: 43vh;
+  max-height: 43dvh;
 
   /* swipe friendly */
   touch-action: pan-y;
@@ -149,7 +169,7 @@
 .overlay__img{
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center center;
   display: block;
   cursor: zoom-in;
@@ -160,48 +180,63 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.8rem;
-  margin-top: 0.1rem;
+  gap: 0.5rem;
+  margin-top: 0;
 }
 
+.overlay__controls[hidden]{ display: none; }
+
 .overlay__nav{
-  height: 48px;
-  width: 48px;
-  border-radius: 999px;
-  border: 1px solid rgba(0,0,0,0.12);
+  height: 40px;
+  width: 40px;
+  flex: 0 0 40px;
+  border-radius: 50%;
+  border: 1px solid #d7d7d7;
+  color: var(--text);
   background: #fff;
   cursor: pointer;
-  font-size: 2rem;
+  font-size: 1.6rem;
   line-height: 1;
   display: grid;
   place-items: center;
   user-select: none;
 }
 
-.overlay__nav:active{
-  transform: translateY(1px);
-}
+.overlay__nav:hover, .overlay__close:hover{ border-color: var(--accent); color: var(--accent); }
+.overlay__nav:active{ transform: translateY(1px); }
+.overlay__nav:focus-visible, .overlay__dot:focus-visible, .overlay__close:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* Dots */
 .overlay__dots{
   flex: 1 1 auto;
   display: flex;
-  gap: 0.45rem;
+  flex-wrap: wrap;
+  gap: 0.15rem;
   justify-content: center;
-  padding-bottom: 0.25rem;
 }
 
 .overlay__dot{
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(0,0,0,0.22);
+  position: relative;
+  width: 24px;
+  height: 28px;
+  border: 0;
   background: transparent;
+  padding: 0;
   cursor: pointer;
 }
 
-.overlay__dot.is-active{
-  background: rgba(0,0,0,0.55);
+.overlay__dot::before{
+  content: '';
+  display: block;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #777;
+  border-radius: 50%;
+  margin: auto;
+}
+
+.overlay__dot.is-active::before{
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 /* ===========================
@@ -237,7 +272,7 @@
 
 @media (max-width: 640px){
   .overlay__panel{
-    width: calc(100vw - 12px);
+    width: calc(100% - 16px);
     top: 2vh;
     padding: 0.9rem;
   }
@@ -245,6 +280,8 @@
   .overlay__content{
     max-width: 100%;
     max-height: calc(94vh - (2 * 0.9rem));
+    max-height: calc(94dvh - (2 * 0.9rem));
+    scrollbar-gutter: auto;
     padding-top: 0.1rem;
   }
 
@@ -256,11 +293,8 @@
   .overlay__nav{
     width: 44px;
     height: 44px;
-    font-size: 1.8rem;
+    flex-basis: 44px;
   }
-
-  .overlay__dot{
-    width: 9px;
-    height: 9px;
-  }
+  .overlay__header{ padding-inline: 2rem; }
+  .overlay__frame{ max-height: 38dvh; }
 }
