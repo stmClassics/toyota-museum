@@ -104,10 +104,7 @@ function attachSwipe(frameEl, { onPrev, onNext }) {
     const [section, content] = slug.includes(':') ? slug.split(':', 2) :
       [location.pathname.split('/').pop().replace(/\.html$/i, ''), slug];
     if (!['program', 'cars', 'insights'].includes(section) || !content) return;
-    fetch('/content-counter.php', {
-      method: 'POST', body: new URLSearchParams({ section, slug: content }),
-      credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true
-    }).catch(() => {});
+    window.MuseumStats?.record(section, content);
   }
 
   function open({ title, metaHtml = "", bodyHtml = "", images = [], slug = "", onClose = null }) {

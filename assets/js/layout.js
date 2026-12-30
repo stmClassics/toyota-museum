@@ -1,3 +1,13 @@
+// Shared anonymous counter for content and menu clicks.
+window.MuseumStats = {
+  record(section, slug) {
+    fetch('/content-counter.php', {
+      method: 'POST', body: new URLSearchParams({ section, slug }),
+      credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true
+    }).catch(() => {});
+  }
+};
+
 window.MuseumLayoutReady = (async function () {
   const headerEl = document.getElementById("site-header");
   const isIndex = headerEl?.dataset.header === "index";
@@ -42,9 +52,13 @@ document.addEventListener("click", (event) => {
   if (!btn || !nav) return;
 
   // Klick auf den Button -> Menü togglen
+  const menuLink = event.target.closest('#main-navigation a');
   if (event.target.closest('.nav-toggle') === btn) {
     btn.setAttribute('aria-expanded', String(nav.classList.toggle('open')));
-  } else if (event.target.closest('.nav a')) {
+  } else if (menuLink) {
+    const labels = { program: 'programm', cars: 'fahrzeuge', calendar: 'kalender', insights: 'geschichten', visit: 'standort' };
+    const slug = labels[menuLink.hash.slice(1)];
+    if (typeof slug === 'string') MuseumStats.record('navigation', slug);
     nav.classList.remove('open');
     btn.setAttribute('aria-expanded', 'false');
   }

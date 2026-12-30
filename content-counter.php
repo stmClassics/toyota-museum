@@ -9,11 +9,16 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$sections = ['program' => 'Programm', 'cars' => 'Fahrzeuge', 'insights' => 'Geschichten'];
+$sections = ['program' => 'Programm', 'cars' => 'Fahrzeuge', 'insights' => 'Geschichten', 'navigation' => 'Navigation'];
 $section = $_POST['section'] ?? '';
 $slug = $_POST['slug'] ?? '';
 if (!is_string($section) || !isset($sections[$section]) || !is_string($slug)
     || strlen($slug) > 180 || !preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', $slug)) {
+    http_response_code(400);
+    exit;
+}
+
+if ($section === 'navigation' && !in_array($slug, ['programm', 'fahrzeuge', 'kalender', 'geschichten', 'standort'], true)) {
     http_response_code(400);
     exit;
 }
